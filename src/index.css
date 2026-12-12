@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #faf6ef;
+  --color-parchment: #f3ecdd;
+  --color-ink: #1c1917;
+  --color-ink-soft: #57534e;
+  --color-accent: #0e7c5b;
+  --color-accent-deep: #0a5c44;
+  --color-rust: #bc3f26;
+  --color-amber-brand: #b45309;
+  --color-line: #e3d9c6;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
